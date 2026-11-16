@@ -30,26 +30,31 @@ const defaultProductType = () => productTypes.items.value.find((type) => type.bu
 // its id first (selloutPizza/specs/006-product-images research #7)
 const imageChange = ref<ProductImageChange>({ file: null, remove: false });
 const uploadImageApi = useApi('product.uploadImage');
+const removeImageApi = useApi('product.removeImage');
 const { warningToast } = useToast();
 
 async function saveImageChange(response: Record<string, unknown> | undefined) {
     const productId = (response?.data as { id?: string } | undefined)?.id;
-    const { file } = imageChange.value;
+    const { file, remove } = imageChange.value;
 
-    if (!file || !productId) {
+    if ((!file && !remove) || !productId) {
         return true;
     }
 
     try {
-        await uploadImageApi.run(productId, file);
+        if (file) {
+            await uploadImageApi.run(productId, file);
+        }
+        else {
+            await removeImageApi.run(productId);
+        }
         imageChange.value = { file: null, remove: false };
         return true;
     }
     catch (error) {
-        warningToast({
-            title: t('Product saved, but the picture failed to upload. Try again.'),
-            text: t(imageUploadErrorMessage(error))
-        });
+        warningToast(file
+            ? { title: t('Product saved, but the picture failed to upload. Try again.'), text: t(imageUploadErrorMessage(error)) }
+            : { title: t('Product saved, but the picture could not be removed. Try again.') });
         return false;
     }
 }

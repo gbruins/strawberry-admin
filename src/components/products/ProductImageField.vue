@@ -48,6 +48,12 @@ function onPick(event: Event) {
         model.value = { file, remove: false };
     }
 }
+
+// Drops a picked file, and marks the saved picture (if any) for removal on save
+function removePicture() {
+    error.value = null;
+    model.value = { file: null, remove: !!props.currentUrl };
+}
 </script>
 
 <template>
@@ -67,6 +73,9 @@ function onPick(event: Event) {
                 @change="onPick">
             <Button type="button" variant="outline" size="sm" data-test="image-choose" @click="input?.click()">
                 {{ shownUrl ? t('Replace picture') : t('Choose picture') }}
+            </Button>
+            <Button v-if="shownUrl" type="button" variant="ghost" size="sm" data-test="image-remove" @click="removePicture">
+                {{ t('Remove picture') }}
             </Button>
             <p class="text-xs text-muted-foreground">{{ t('JPEG, PNG or WebP, up to 10 MB') }}</p>
             <p v-if="error" class="text-xs text-destructive" role="alert" data-test="image-error">{{ t(error) }}</p>

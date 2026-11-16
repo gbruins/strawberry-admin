@@ -113,6 +113,8 @@ export default {
     'Product': 'Product',
     'Product saved successfully': 'Product saved successfully',
     'Product saved, but the picture failed to upload. Try again.': 'Product saved, but the picture failed to upload. Try again.',
+    'Product saved, but the picture could not be removed. Try again.': 'Product saved, but the picture could not be removed. Try again.',
+    'Remove picture': 'Remove picture',
 
     // Product pictures (selloutPizza/specs/006-product-images)
     'Picture': 'Picture',

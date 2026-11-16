@@ -85,4 +85,36 @@ describe('ProductImageField', () => {
         wrapper.unmount()
         expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:preview-2')
     })
+
+    // US2
+    it('Remove marks the saved picture for removal and shows the empty state', async () => {
+        const { wrapper, updates } = mountField('https://cdn.test/pie-card.webp')
+
+        await wrapper.get('[data-test="image-remove"]').trigger('click')
+
+        expect(updates).toEqual([{ file: null, remove: true }])
+        expect(wrapper.find('[data-test="image-preview"]').exists()).toBe(false)
+        expect(wrapper.find('[data-test="image-remove"]').exists()).toBe(false)
+        expect(wrapper.text()).toContain('Choose picture')
+    })
+
+    it('Remove on a just-picked file (no saved picture) only drops the file', async () => {
+        const { wrapper, updates } = mountField()
+
+        await pick(wrapper, fileOf('pie.jpg', 'image/jpeg'))
+        await wrapper.get('[data-test="image-remove"]').trigger('click')
+
+        expect(updates.at(-1)).toEqual({ file: null, remove: false })
+        expect(wrapper.find('[data-test="image-preview"]').exists()).toBe(false)
+    })
+
+    it('picking a new file after Remove clears the removal', async () => {
+        const { wrapper, updates } = mountField('https://cdn.test/pie-card.webp')
+        const file = fileOf('new.jpg', 'image/jpeg')
+
+        await wrapper.get('[data-test="image-remove"]').trigger('click')
+        await pick(wrapper, file)
+
+        expect(updates.at(-1)).toEqual({ file, remove: false })
+    })
 })
