@@ -24,6 +24,12 @@ export interface UpsertFormOptions<F extends object> {
     /** Full control of the success toast instead, e.g. to include data from the response. */
     successToast?: (response: ApiRecord | undefined) => ToastConfig;
     onSaved?: (response: ApiRecord | undefined) => void;
+    /**
+     * Follow-up work after the record saves (e.g. uploading a picture), before the success toast
+     * and close. Return false to keep the dialog open. It then edits the saved record, so a retry
+     * updates it rather than creating a duplicate. onSaved still runs, since the record did save.
+     */
+    afterSave?: (response: ApiRecord | undefined) => Promise<boolean | void> | boolean | void;
 }
 
 function copyKnownKeys<F extends object>(defaults: F, record: ApiRecord): Partial<F> {
@@ -136,6 +142,14 @@ export default function useUpsertForm<F extends object>(options: UpsertFormOptio
 
         await api.tryCatch(async () => {
             const response = await api.run(payload);
+
+            if (options.afterSave && (await options.afterSave(response)) === false) {
+                editId.value = response?.data?.id ?? editId.value;
+                record.value = response?.data ?? record.value;
+                options.onSaved?.(response);
+                return;
+            }
+
             const message = typeof options.successMessage === 'function' ? options.successMessage() : options.successMessage;
 
             successToast(options.successToast ? options.successToast(response) : { title: message });

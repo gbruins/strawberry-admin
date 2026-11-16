@@ -21,6 +21,8 @@ interface Product {
     product_type: number | null;
     base_price: number;
     published: boolean;
+    image: string | null;
+    image_thumb: string | null;
 }
 
 const { t } = useI18n();
@@ -45,8 +47,9 @@ function onDelete(id: string) {
         <Button @click="upsertModal?.show()">{{ t('Add product') }}</Button>
     </div>
 
-    <ListTable :list="list" :columns="6">
+    <ListTable :list="list" :columns="7">
         <template #head>
+            <TableHead class="w-14"><span class="sr-only">{{ t('Picture') }}</span></TableHead>
             <SortableTableHead sort-key="title">{{ t('Title') }}</SortableTableHead>
             <SortableTableHead sort-key="description">{{ t('Description') }}</SortableTableHead>
             <TableHead>{{ t('Type') }}</TableHead>
@@ -56,6 +59,16 @@ function onDelete(id: string) {
         </template>
 
         <template #row="{ row }">
+            <TableCell>
+                <!-- Hand-set legacy pictures have no thumb, so fall back to the card image -->
+                <img
+                    v-if="row.image_thumb || row.image"
+                    :src="row.image_thumb || row.image || undefined"
+                    alt=""
+                    loading="lazy"
+                    class="size-10 rounded object-cover"
+                    data-test="product-thumb">
+            </TableCell>
             <TableCell>{{ row.title }}</TableCell>
             <TableCell>{{ row.description }}</TableCell>
             <TableCell>

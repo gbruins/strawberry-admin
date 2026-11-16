@@ -112,6 +112,20 @@ export default {
     'Price': 'Price',
     'Product': 'Product',
     'Product saved successfully': 'Product saved successfully',
+    'Product saved, but the picture failed to upload. Try again.': 'Product saved, but the picture failed to upload. Try again.',
+
+    // Product pictures (selloutPizza/specs/006-product-images)
+    'Picture': 'Picture',
+    'Picture alt text (optional)': 'Picture alt text (optional)',
+    'Defaults to the title': 'Defaults to the title',
+    'Choose picture': 'Choose picture',
+    'Replace picture': 'Replace picture',
+    'JPEG, PNG or WebP, up to 10 MB': 'JPEG, PNG or WebP, up to 10 MB',
+    'Use a JPEG, PNG or WebP picture': 'Use a JPEG, PNG or WebP picture',
+    'Pictures can be up to 10 MB': 'Pictures can be up to 10 MB',
+    'Choose a picture to upload': 'Choose a picture to upload',
+    'The picture could not be uploaded. Try again.': 'The picture could not be uploaded. Try again.',
+
     'Product type': 'Product type',
     'Product type saved successfully': 'Product type saved successfully',
     'Product types': 'Product types',
