@@ -100,6 +100,17 @@ body {
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
+  /* Dashboard charts (specs/007-admin-dashboard). Validated with the dataviz palette checker
+     on the card surface (#fff light, #171717 dark): pizza/other are categorical slots 1–2,
+     the funnel is a one-hue ordinal ramp. Text on charts uses --foreground/--muted-foreground. */
+  --chart-revenue: #2a78d6;
+  --chart-pizza: #2a78d6;
+  --chart-other: #eb6834;
+  --chart-muted: #a3a3a3;
+  --chart-track: #e5e5e5;
+  --chart-funnel-1: #86b6ef;
+  --chart-funnel-2: #3987e5;
+  --chart-funnel-3: #1c5cab;
   --radius: 0.625rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
@@ -135,6 +146,14 @@ body {
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
+  --chart-revenue: #3987e5;
+  --chart-pizza: #3987e5;
+  --chart-other: #d95926;
+  --chart-muted: #737373;
+  --chart-track: #333333;
+  --chart-funnel-1: #184f95;
+  --chart-funnel-2: #2a78d6;
+  --chart-funnel-3: #6da7ec;
   --sidebar: oklch(0.205 0 0);
   --sidebar-foreground: oklch(0.985 0 0);
   --sidebar-primary: oklch(0.488 0.243 264.376);

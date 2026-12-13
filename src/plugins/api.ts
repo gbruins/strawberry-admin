@@ -6,6 +6,7 @@ import Auth from '@/api/auth';
 import Product from '@/api/product';
 import ProductType from '@/api/product_type';
 import Cart from '@/api/cart';
+import Report from '@/api/report';
 import Service from '@/api/service';
 import ServiceMenu from '@/api/service_menu';
 import EmailSubscriber from '@/api/email_subscriber';
@@ -152,6 +153,7 @@ export default {
             cart: Cart(utils),
             product: Product(utils),
             productType: ProductType(utils),
+            report: Report(utils),
             service: Service(utils),
             serviceMenu: ServiceMenu(utils),
             emailSubscriber: EmailSubscriber(utils),

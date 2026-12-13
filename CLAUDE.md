@@ -20,6 +20,16 @@ No tenant "settings" page exists by default — `tenantId`/`tenantName`/`timezon
 
 shadcn-vue/reka-ui + Tailwind 4. Table/Badge/Dialog/Sheet/Sidebar primitives already exist and should be reused for any new list/board/settings UI rather than hand-rolled equivalents. `DefaultLayout.vue` is a desktop sidebar shell — not touch/kiosk-oriented; a touch-first feature needs its own layout component. No drag-and-drop library is in `package.json` by default.
 
+## Charts and the dashboard (selloutPizza/specs/007-admin-dashboard)
+
+- **Library**: charts use Apache ECharts, rendered only through `src/components/charts/EChart.vue`. It registers just the chart types used (tree-shaken `echarts/core`, SVG renderer) and builds its theme from the CSS tokens. To add a chart type, register it there.
+- **Colours**: they come from the `--chart-*` tokens in `src/assets/main.css` (revenue, pizza, other, muted, track, funnel ramp), validated for colour-blind separation on the card surface in light and dark. The shadcn `--chart-1…5` greys aren't used for data.
+- **Option builders**: pure functions in `src/utils/dashboardCharts.ts`, taking colours, a money formatter and translated labels, and unit-tested.
+- **Chart rules**: one y-axis per chart, never dual-axis; label only selected values; colour plus a legend or label, never colour alone.
+- **Dashboard page**: `DashboardPage.vue` gets everything from one call to `GET /reports/dashboard` through `useDashboardReport()`, which keeps the range in `?range=`. Each section is a component in `src/components/dashboard/` inside the shared `ChartCard.vue` frame with its own empty state.
+- **Money and display**: the admin never recomputes money or counts; `src/utils/dashboard.ts` only turns numbers into display (deltas, "New", "—", points).
+- **Carts drill-down**: `/carts?service_id=<uuid>` shows one service's paid orders.
+
 ## Deployment
 
 Render static site; build is `npm ci && npm run build-only`, SPA rewrite `/* → /index.html`. Config lives centrally in `selloutPizza/render.yaml`, not in this repo. Env vars: `VITE_API_BASE_URL`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`.
