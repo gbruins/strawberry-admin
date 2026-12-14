@@ -40,8 +40,8 @@ const kpiCards = computed(() => {
     const { current, previous } = report.value.kpis;
 
     return [
-        { key: 'revenue', label: t('Revenue'), value: money(current.revenue), delta: delta(current.revenue, previous?.revenue), hint: t('Pre-tax · sales tax {tax}', { tax: money(current.sales_tax) }) },
-        { key: 'orders', label: t('Paid orders'), value: n(current.orders), delta: delta(current.orders, previous?.orders) },
+        { key: 'revenue', label: t('Revenue'), value: money(current.revenue), delta: delta(current.revenue, previous?.revenue), hint: current.refunds ? t('Pre-tax, after {refunds} refunded · sales tax {tax}', { refunds: money(current.refunds), tax: money(current.sales_tax) }) : t('Pre-tax · sales tax {tax}', { tax: money(current.sales_tax) }) },
+        { key: 'orders', label: t('Paid orders'), value: n(current.orders), delta: delta(current.orders, previous?.orders), hint: current.fully_refunded_orders ? t('{n} fully refunded', { n: n(current.fully_refunded_orders) }) : undefined },
         { key: 'aov', label: t('Average order'), value: current.average_order_value == null ? '—' : money(current.average_order_value), delta: delta(current.average_order_value, previous?.average_order_value) },
         { key: 'pizzas', label: t('Pizzas sold'), value: n(current.pizzas_sold), delta: delta(current.pizzas_sold, previous?.pizzas_sold) },
         { key: 'sell-through', label: t('Sell-through'), value: formatRatio(current.sell_through), delta: pointsDelta(current.sell_through, previous?.sell_through), points: true, hint: t('{sold} of {offered} pizzas', { sold: n(current.pizzas_sold), offered: n(current.pizzas_offered) }) }

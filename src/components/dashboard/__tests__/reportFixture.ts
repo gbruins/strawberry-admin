@@ -4,7 +4,7 @@ import type { DashboardReport, KpiSet } from '@/types/report'
 const AFTER_OPEN = ['0-5', '5-10', '10-15', '15-20', '20-25', '25-30', '30-35', '35-40', '40-45', '45-50', '50-55', '55-60', '60-90', '90-120', '120+']
 
 export function kpis(overrides: Partial<KpiSet> = {}): KpiSet {
-    return { revenue: 0, sales_tax: 0, orders: 0, average_order_value: null, pizzas_sold: 0, pizzas_offered: 0, sell_through: null, ...overrides }
+    return { revenue: 0, sales_tax: 0, refunds: 0, fully_refunded_orders: 0, orders: 0, average_order_value: null, pizzas_sold: 0, pizzas_offered: 0, sell_through: null, ...overrides }
 }
 
 export function makeReport(overrides: Partial<DashboardReport> = {}): DashboardReport {

@@ -7,8 +7,14 @@ export type DashboardRangeKey = '30d' | '90d' | 'all';
 export const DASHBOARD_RANGES: DashboardRangeKey[] = ['30d', '90d', 'all'];
 
 export interface KpiSet {
+    /** Pre-tax, net of refunds made in the period (spec 008). */
     revenue: number;
+    /** Net of the tax portion of refunds made in the period. */
     sales_tax: number;
+    /** Refunded in the period, tax included (spec 008). */
+    refunds: number;
+    /** Orders whose last refund in the period left them fully refunded (spec 008). */
+    fully_refunded_orders: number;
     orders: number;
     average_order_value: number | null;
     pizzas_sold: number;
