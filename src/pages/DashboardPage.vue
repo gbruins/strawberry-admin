@@ -44,7 +44,10 @@ const kpiCards = computed(() => {
         { key: 'orders', label: t('Paid orders'), value: n(current.orders), delta: delta(current.orders, previous?.orders), hint: current.fully_refunded_orders ? t('{n} fully refunded', { n: n(current.fully_refunded_orders) }) : undefined },
         { key: 'aov', label: t('Average order'), value: current.average_order_value == null ? '—' : money(current.average_order_value), delta: delta(current.average_order_value, previous?.average_order_value) },
         { key: 'pizzas', label: t('Pizzas sold'), value: n(current.pizzas_sold), delta: delta(current.pizzas_sold, previous?.pizzas_sold) },
-        { key: 'sell-through', label: t('Sell-through'), value: formatRatio(current.sell_through), delta: pointsDelta(current.sell_through, previous?.sell_through), points: true, hint: t('{sold} of {offered} pizzas', { sold: n(current.pizzas_sold), offered: n(current.pizzas_offered) }) }
+        { key: 'sell-through', label: t('Sell-through'), value: formatRatio(current.sell_through), delta: pointsDelta(current.sell_through, previous?.sell_through), points: true, hint: t('{sold} of {offered} pizzas', { sold: n(current.pizzas_sold), offered: n(current.pizzas_offered) }) },
+        // Refunds card and refund rate (owner request after spec 008); they wrap onto their own row
+        { key: 'refunds', label: t('Refunds'), value: money(current.refunds), delta: delta(current.refunds, previous?.refunds), hint: t('{count} refund | {count} refunds', { count: n(current.refund_count) }, current.refund_count) },
+        { key: 'refund-rate', label: t('Refund rate'), value: formatRatio(current.refund_rate), delta: pointsDelta(current.refund_rate, previous?.refund_rate), points: true, hint: t('{share} of revenue refunded', { share: formatRatio(current.revenue_refunded_share) }) }
     ];
 });
 

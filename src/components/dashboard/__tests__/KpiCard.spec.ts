@@ -21,6 +21,7 @@ describe('KpiCard', () => {
 
     it('shows percentage points for ratios', () => {
         expect(mountCard({ kind: 'up', ratio: 0.06 }, { points: true }).get('[data-test="kpi-delta"]').text()).toContain('+6 pts')
+        expect(mountCard({ kind: 'up', ratio: 0.01 }, { points: true }).get('[data-test="kpi-delta"]').text()).toContain('+1 pt ')
     })
 
     it('says "New" instead of an infinite change, and hides the comparison when there is none', () => {

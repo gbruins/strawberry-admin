@@ -348,7 +348,7 @@ export default {
     'Revenue per service': 'Revenue per service',
     'Sell-through': 'Sell-through',
     'Upcoming': 'Upcoming',
-    '{n} pts': '{n} pts',
+    '{n} pt | {n} pts': '{n} pt | {n} pts',
     '{sold} of {offered} pizzas': '{sold} of {offered} pizzas',
     'vs previous period': 'vs previous period',
     'By quantity sold. Revenue is pre-tax.': 'By quantity sold. Revenue is pre-tax.',
@@ -423,4 +423,7 @@ export default {
     '{n} fully refunded': '{n} fully refunded',
     'Pre-tax, after {refunds} refunded · sales tax {tax}': 'Pre-tax, after {refunds} refunded · sales tax {tax}',
     'Partly refunded': 'Partly refunded',
+    '{count} refund | {count} refunds': '{count} refund | {count} refunds',
+    'Refund rate': 'Refund rate',
+    '{share} of revenue refunded': '{share} of revenue refunded',
 };

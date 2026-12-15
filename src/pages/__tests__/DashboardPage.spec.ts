@@ -89,7 +89,7 @@ describe('DashboardPage', () => {
         const wrapper = mountPage()
         const card = (key: string) => wrapper.get(`[data-kpi="${key}"]`)
 
-        expect(wrapper.findAll('[data-test="kpi-card"]')).toHaveLength(5)
+        expect(wrapper.findAll('[data-test="kpi-card"]')).toHaveLength(7)
         expect(card('revenue').get('[data-test="kpi-value"]').text()).toBe('$149.00')
         expect(card('revenue').get('[data-test="kpi-hint"]').text()).toContain('$11.64')
         expect(card('revenue').get('[data-test="kpi-delta"]').text()).toContain('+273%')
@@ -137,5 +137,32 @@ describe('DashboardPage', () => {
 
         expect(wrapper.get('[data-kpi="revenue"] [data-test="kpi-hint"]').text()).toContain('after $48.60 refunded')
         expect(wrapper.get('[data-kpi="orders"] [data-test="kpi-hint"]').text()).toBe('1 fully refunded')
+    })
+
+    it('shows the refunds card and the refund rate against the previous period', () => {
+        state.report.value = makeReport({
+            kpis: {
+                current: kpis({ orders: 4, revenue: 6000, gross_revenue: 8000, refunds: 2180, refund_count: 1, refunded_orders: 1, refund_rate: 0.25, revenue_refunded_share: 0.25 }),
+                previous: kpis({ orders: 5, revenue: 9000, gross_revenue: 9000, refunds: 1000, refund_count: 2, refunded_orders: 1, refund_rate: 0.2, revenue_refunded_share: 0.1 })
+            }
+        })
+        const wrapper = mountPage()
+        const card = (key: string) => wrapper.get(`[data-kpi="${key}"]`)
+
+        expect(card('refunds').get('[data-test="kpi-value"]').text()).toBe('$21.80')
+        expect(card('refunds').get('[data-test="kpi-hint"]').text()).toBe('1 refund')
+        expect(card('refunds').get('[data-test="kpi-delta"]').text()).toContain('+118%')
+        expect(card('refund-rate').get('[data-test="kpi-value"]').text()).toBe('25%')
+        expect(card('refund-rate').get('[data-test="kpi-hint"]').text()).toBe('25% of revenue refunded')
+        expect(card('refund-rate').get('[data-test="kpi-delta"]').text()).toContain('+5 pts')
+    })
+
+    it('shows plural refunds and a dash for the rate when nothing was paid', () => {
+        state.report.value = makeReport({ services: [{ service_id: 's', start_at: '2026-12-05T01:00:00.000Z', end_at: '2026-12-05T04:00:00.000Z', status: 'ended', revenue: 0, orders: 0, pizzas_sold: 0, pizzas_offered: 10, sell_through: 0, sold_out_after_seconds: null }],
+            kpis: { current: kpis({ refunds: 500, refund_count: 2 }), previous: null } })
+        const wrapper = mountPage()
+
+        expect(wrapper.get('[data-kpi="refunds"] [data-test="kpi-hint"]').text()).toBe('2 refunds')
+        expect(wrapper.get('[data-kpi="refund-rate"] [data-test="kpi-value"]').text()).toBe('—')
     })
 })

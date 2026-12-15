@@ -15,6 +15,16 @@ export interface KpiSet {
     refunds: number;
     /** Orders whose last refund in the period left them fully refunded (spec 008). */
     fully_refunded_orders: number;
+    /** Pre-tax revenue paid in the period, before refunds. */
+    gross_revenue: number;
+    /** Refunds made in the period (succeeded). */
+    refund_count: number;
+    /** Orders paid in the period that have had any refund. */
+    refunded_orders: number;
+    /** refunded_orders / orders, or null with no orders. */
+    refund_rate: number | null;
+    /** Pre-tax refunded in the period / gross_revenue, or null with no revenue. */
+    revenue_refunded_share: number | null;
     orders: number;
     average_order_value: number | null;
     pizzas_sold: number;
