@@ -28,7 +28,7 @@ const change = computed(() => {
     if (kind === 'same') return { icon: MinusIcon, text: t('No change') };
 
     const amount = Math.round(Math.abs(ratio ?? 0) * 100);
-    const percent = props.points ? t('{n} pts', { n: amount }) : `${amount}%`;
+    const percent = props.points ? t('{n} pt | {n} pts', { n: amount }, amount) : `${amount}%`;
     return { icon: kind === 'up' ? ArrowUpRightIcon : ArrowDownRightIcon, text: kind === 'up' ? `+${percent}` : `−${percent}` };
 });
 </script>
