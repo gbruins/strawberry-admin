@@ -130,4 +130,12 @@ describe('DashboardPage', () => {
         expect(row.text()).toContain('142')
         expect(row.text()).toContain('$54.00')
     })
+
+    it('notes refunds on the revenue card and fully refunded orders on the paid orders card', () => {
+        state.report.value = makeReport({ kpis: { current: kpis({ orders: 5, revenue: 1841, sales_tax: 166, refunds: 4860, fully_refunded_orders: 1 }), previous: kpis() } })
+        const wrapper = mountPage()
+
+        expect(wrapper.get('[data-kpi="revenue"] [data-test="kpi-hint"]').text()).toContain('after $48.60 refunded')
+        expect(wrapper.get('[data-kpi="orders"] [data-test="kpi-hint"]').text()).toBe('1 fully refunded')
+    })
 })

@@ -128,7 +128,7 @@ function clearServiceFilter() {
                     <Format8601 :date="row.created_at" />
                 </TableCell>
                 <TableCell>
-                    <CartStatusBadge :closed-at="row.closed_at" />
+                    <CartStatusBadge :closed-at="row.closed_at" :refund-state="row.refund_state" />
                 </TableCell>
                 <TableCell class="text-right">
                     <Money :cents="row.grand_total" />

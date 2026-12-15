@@ -22,6 +22,9 @@ export interface Cart {
     customer_note?: string | null;
     admin_order_notes?: AdminOrderNote[] | null;
     stripe_payment_intent_id?: string | null;
+    refund_state?: 'partial' | 'full' | null;
+    refunded_total?: number;
+    paid_total?: number | null;
     cart_items?: CartItem[];
     // billing_* columns are read through utils/address billingAddress()
     [key: string]: unknown;

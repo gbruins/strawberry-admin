@@ -30,6 +30,13 @@ shadcn-vue/reka-ui + Tailwind 4. Table/Badge/Dialog/Sheet/Sidebar primitives alr
 - **Money and display**: the admin never recomputes money or counts; `src/utils/dashboard.ts` only turns numbers into display (deltas, "New", "—", points).
 - **Carts drill-down**: `/carts?service_id=<uuid>` shows one service's paid orders.
 
+## Refunds (selloutPizza/specs/008-admin-refunds)
+
+- **Where.** A paid order's page shows `src/components/cart/RefundsSection.vue`: paid, refunded and still refundable, plus the refund history.
+- **Composable.** `RefundsSection.vue` owns `useRefund(cartId)`. It holds the refund state, debounced latest-wins previews, and `submit` with one `request_id` per dialog opening, reused on retry so a double click refunds once.
+- **Dialog.** `RefundDialog.vue` has Full / Some items (`RefundItemPicker.vue`) / Custom amount tabs. Every amount it shows comes from the server preview; nothing is computed in the browser. "Return pizzas to stock" only appears when the server says the service is running and the refund includes pizzas.
+- **Badges.** `CartStatusBadge` shows Refunded / Partly refunded from `refund_state`.
+
 ## Deployment
 
 Render static site; build is `npm ci && npm run build-only`, SPA rewrite `/* → /index.html`. Config lives centrally in `selloutPizza/render.yaml`, not in this repo. Env vars: `VITE_API_BASE_URL`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`.

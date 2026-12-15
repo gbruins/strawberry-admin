@@ -12,6 +12,7 @@ import CartDetailBillingCard from '@/components/cart/CartDetailBillingCard.vue';
 import CartDetailCartCard from '@/components/cart/CartDetailCartCard.vue';
 import CartDetailNotesCard from '@/components/cart/CartDetailNotesCard.vue';
 import CartDetailItemsCard from '@/components/cart/CartDetailItemsCard.vue';
+import RefundsSection from '@/components/cart/RefundsSection.vue';
 import useApi from '@/composables/useApi';
 import type { Cart } from '@/types/cart';
 
@@ -40,7 +41,7 @@ watch(() => route.params.id as string, fetchData, { immediate: true });
             <div class="grid grid-cols-2 md:grid-cols-4 gap-10">
                 <div class="grid gap-1.5">
                     <Label class="font-semibold">{{ t('Status') }}:</Label>
-                    <CartStatusBadge :closed-at="cart?.closed_at" with-date />
+                    <CartStatusBadge :closed-at="cart?.closed_at" :refund-state="cart?.refund_state" with-date />
                 </div>
 
                 <div class="grid gap-1.5">
@@ -55,6 +56,9 @@ watch(() => route.params.id as string, fetchData, { immediate: true });
             </div>
 
             <CartDetailItemsCard :cart="cart" />
+
+            <!-- Paid orders only (specs/008-admin-refunds); a refund reloads the order's status -->
+            <RefundsSection v-if="cart?.closed_at" :cart-id="cart.id" @refunded="fetchData(cart.id)" />
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
                 <CartDetailCartCard :cart="cart" />
