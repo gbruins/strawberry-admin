@@ -184,7 +184,7 @@ export default {
     'Notified': 'Notified',
     'No subscribers to notify yet': 'No subscribers to notify yet',
     'Notification sent': 'Notification sent',
-    'Sent to {count} subscriber(s)': 'Sent to {count} subscriber(s)',
+    'Emailed {emails} subscriber(s), notified {devices} device(s)': 'Emailed {emails} subscriber(s), notified {devices} device(s)',
     'Notify subscribers about this opening?': 'Notify subscribers about this opening?',
     'Notify subscribers again about this opening?': 'Notify subscribers again about this opening?',
 
