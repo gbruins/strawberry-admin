@@ -218,6 +218,7 @@ export default {
     'Unmute new ticket alerts': 'Unmute new ticket alerts',
     'Move back to previous stage': 'Move back to previous stage',
     'Move forward to next stage': 'Move forward to next stage',
+    'Call {phone}': 'Call {phone}',
     'Complete order #{code}?': 'Complete order #{code}?',
     "This will text the customer that the order is ready for pickup (or email them if we can't text them).": "This will text the customer that the order is ready for pickup (or email them if we can't text them).",
     'This service has no menu products.': 'This service has no menu products.',
