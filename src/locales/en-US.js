@@ -211,7 +211,7 @@ export default {
     'Move back to previous stage': 'Move back to previous stage',
     'Move forward to next stage': 'Move forward to next stage',
     'Complete order #{code}?': 'Complete order #{code}?',
-    'This will send an email to the customer that the order is ready for pickup.': 'This will send an email to the customer that the order is ready for pickup.',
+    "This will text the customer that the order is ready for pickup (or email them if we can't text them).": "This will text the customer that the order is ready for pickup (or email them if we can't text them).",
     'This service has no menu products.': 'This service has no menu products.',
     'Complete': 'Complete',
     'Connection lost — reconnecting…': 'Connection lost — reconnecting…',

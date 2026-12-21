@@ -29,7 +29,7 @@ function confirm() {
             <DialogHeader>
                 <DialogTitle class="text-xl">{{ t('Complete order #{code}?', { code: ticket?.pickup_code }) }}</DialogTitle>
                 <DialogDescription class="text-base">
-                    {{ t('This will send an email to the customer that the order is ready for pickup.') }}
+                    {{ t("This will text the customer that the order is ready for pickup (or email them if we can't text them).") }}
                 </DialogDescription>
             </DialogHeader>
 
