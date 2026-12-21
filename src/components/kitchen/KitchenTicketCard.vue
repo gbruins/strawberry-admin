@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { ArrowLeftIcon, ArrowRightIcon } from '@lucide/vue';
+import { ArrowLeftIcon, ArrowRightIcon, PhoneIcon } from '@lucide/vue';
 import { Button } from '@/components/ui/button';
-import { adjacentStatus, formatWaitTime, isUrgent, type KitchenTicket, type KitchenStatus } from '@/utils/kitchenTickets';
+import { adjacentStatus, formatPhone, formatWaitTime, isUrgent, type KitchenTicket, type KitchenStatus } from '@/utils/kitchenTickets';
 
 // Light tints, not solid fills — these sit behind dense ticket text (pickup code, item list,
 // customer note) on a tablet in a bright kitchen, so the text needs to stay the primary signal.
@@ -33,6 +33,7 @@ const canGoBack = computed(() => !!adjacentStatus(props.ticket.kitchen_status, -
 const canGoForward = computed(() => !!adjacentStatus(props.ticket.kitchen_status, 1));
 const waitTime = computed(() => formatWaitTime(props.ticket.kitchen_status_updated_at, props.now));
 const urgent = computed(() => isUrgent(props.ticket, props.now));
+const phone = computed(() => formatPhone(props.ticket.customer_phone));
 </script>
 
 <template>
@@ -47,6 +48,22 @@ const urgent = computed(() => isUrgent(props.ticket, props.now));
                 :class="urgent ? 'bg-destructive text-white' : 'bg-background/70 text-muted-foreground'">
                 {{ waitTime }}
             </div>
+        </div>
+
+        <div v-if="ticket.customer_name || phone" class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span v-if="ticket.customer_name" class="text-lg font-semibold" data-test="customer-name">
+                {{ ticket.customer_name }}
+            </span>
+
+            <a
+                v-if="phone"
+                :href="`tel:${ticket.customer_phone}`"
+                class="inline-flex items-center gap-1 text-sm text-muted-foreground underline-offset-2 hover:underline"
+                :aria-label="t('Call {phone}', { phone })"
+                data-test="customer-phone">
+                <PhoneIcon class="size-4" />
+                {{ phone }}
+            </a>
         </div>
 
         <ul class="mt-2 space-y-1 text-base">

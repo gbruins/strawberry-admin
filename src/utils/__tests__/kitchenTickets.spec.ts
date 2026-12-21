@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { adjacentStatus, formatWaitTime, isUrgent, groupTicketsByStatus, WAIT_WARNING_MS, type KitchenTicket } from '../kitchenTickets'
+import { adjacentStatus, formatPhone, formatWaitTime, isUrgent, groupTicketsByStatus, WAIT_WARNING_MS, type KitchenTicket } from '../kitchenTickets'
 
 const now = Date.parse('2026-06-01T18:00:00Z')
 const minutesAgo = (m: number) => new Date(now - m * 60_000).toISOString()
@@ -21,6 +21,20 @@ describe('adjacentStatus', () => {
         expect(adjacentStatus('in_progress', -1)).toBe('queued')
         expect(adjacentStatus('completed', 1)).toBeNull()
         expect(adjacentStatus('queued', -1)).toBeNull()
+    })
+})
+
+describe('formatPhone', () => {
+    it('formats US numbers however they were entered', () => {
+        expect(formatPhone('+15555550123')).toBe('(555) 555-0123')
+        expect(formatPhone('555.555.0123')).toBe('(555) 555-0123')
+        expect(formatPhone(' 1 (555) 555 0123 ')).toBe('(555) 555-0123')
+    })
+
+    it('leaves international numbers as entered and gives empty for none', () => {
+        expect(formatPhone('+44 20 7946 0958')).toBe('+44 20 7946 0958')
+        expect(formatPhone(null)).toBe('')
+        expect(formatPhone('  ')).toBe('')
     })
 })
 

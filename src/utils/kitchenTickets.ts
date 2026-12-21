@@ -16,6 +16,9 @@ export interface KitchenTicket {
     kitchen_status: KitchenStatus;
     kitchen_status_updated_at: string | null;
     customer_note: string | null;
+    /** "First Last" from checkout, so staff can call out or ring a late customer. */
+    customer_name?: string | null;
+    customer_phone?: string | null;
     items?: KitchenTicketItem[];
 }
 
@@ -28,6 +31,22 @@ export function adjacentStatus(current: KitchenStatus, offset: number): KitchenS
     const target = idx + offset;
 
     return idx >= 0 && target >= 0 && target < KITCHEN_STATUSES.length ? KITCHEN_STATUSES[target]! : null;
+}
+
+/**
+ * A US number as "(555) 555-0123", whether it came as "+15555550123" or "555.555.0123".
+ * Anything else (international, extensions) is returned as entered.
+ */
+export function formatPhone(phone: string | null | undefined): string {
+    const raw = (phone || '').trim();
+    const digits = raw.replace(/\D/g, '');
+    const national = digits.length === 11 && digits.startsWith('1') ? digits.slice(1) : digits;
+
+    if (national.length !== 10 || (raw.startsWith('+') && !raw.startsWith('+1'))) {
+        return raw;
+    }
+
+    return `(${national.slice(0, 3)}) ${national.slice(3, 6)}-${national.slice(6)}`;
 }
 
 /** "<1m", "12m", "1h 5m" — time since `iso`. */
