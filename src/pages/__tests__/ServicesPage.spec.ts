@@ -101,11 +101,28 @@ describe('ServicesPage notify action', () => {
         expect(addToast).not.toHaveBeenCalled()
     })
 
+    it('counts a push-only send (no email subscribers) as a real send', async () => {
+        serviceSearch.mockResolvedValue({ data: [
+            { id: 'svc1', start_at: futureStart, end_at: futureEnd, notes: '', last_notified_at: null }
+        ], pagination: { total: 1 } })
+        notifySend.mockResolvedValue({ data: { sent: true, recipientCount: 0, pushCount: 3 } })
+
+        const wrapper = mountPage()
+        await flushPromises()
+
+        const confirmButtons = wrapper.findAll('.confirm-btn')
+        await confirmButtons[0]!.trigger('click')
+        await flushPromises()
+
+        expect(successToast).toHaveBeenCalledWith(expect.objectContaining({ title: 'Notification sent' }))
+        expect(addToast).not.toHaveBeenCalled()
+    })
+
     it('shows a distinct message when there are no subscribers, not a success toast', async () => {
         serviceSearch.mockResolvedValue({ data: [
             { id: 'svc1', start_at: futureStart, end_at: futureEnd, notes: '', last_notified_at: null }
         ], pagination: { total: 1 } })
-        notifySend.mockResolvedValue({ data: { sent: true, recipientCount: 0 } })
+        notifySend.mockResolvedValue({ data: { sent: true, recipientCount: 0, pushCount: 0 } })
 
         const wrapper = mountPage()
         await flushPromises()
