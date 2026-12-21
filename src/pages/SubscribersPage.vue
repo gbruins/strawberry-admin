@@ -11,7 +11,7 @@ import Format8601 from '@/components/Format8601.vue';
 import useApi from '@/composables/useApi';
 import useListPage from '@/composables/useListPage';
 
-// "We're open" text subscribers (selloutPizza/specs/012-sms-opening-alerts). A signup is
+// "We're open" text subscribers. A signup is
 // pending until they reply YES; only confirmed ones are texted by "Notify subscribers".
 
 type SubscriberStatus = 'pending' | 'active' | 'opted_out';
