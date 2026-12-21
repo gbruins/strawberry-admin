@@ -90,6 +90,12 @@ const router = createRouter({
         },
 
         {
+            path: '/settings/kitchen-pace',
+            name: 'kitchen_pace',
+            component: () => import('@/pages/KitchenPacePage.vue'),
+        },
+
+        {
             path: '/settings/kitchen-stations',
             name: 'kitchen_stations',
             component: () => import('@/pages/KitchenStationsPage.vue'),

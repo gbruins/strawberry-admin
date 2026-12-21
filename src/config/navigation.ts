@@ -8,7 +8,8 @@ import {
     TagIcon,
     MailIcon,
     StoreIcon,
-    ChefHatIcon
+    ChefHatIcon,
+    TimerIcon
 } from '@lucide/vue';
 
 export interface NavItem {
@@ -57,6 +58,7 @@ export const NAV_GROUPS: NavGroup[] = [
         label: 'Settings',
         items: [
             { name: 'tenant_address', label: 'Store address', icon: StoreIcon },
+            { name: 'kitchen_pace', label: 'Kitchen pace', icon: TimerIcon },
             { name: 'kitchen_stations', label: 'Kitchen stations', icon: ChefHatIcon }
         ]
     }
