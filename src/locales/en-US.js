@@ -176,7 +176,15 @@ export default {
 
     // Email alerts (specs/005-email-open-alerts)
     'Subscribers': 'Subscribers',
-    'Active subscribers': 'Active subscribers',
+    'Confirmed subscribers': 'Confirmed subscribers',
+    'People who signed up for a text when you open. They\'re only texted once they reply YES to the confirmation.': 'People who signed up for a text when you open. They\'re only texted once they reply YES to the confirmation.',
+    'Confirmed': 'Confirmed',
+    'Waiting for YES': 'Waiting for YES',
+    'Opted out': 'Opted out',
+    'Signed up': 'Signed up',
+    'Signup form': 'Signup form',
+    'After ordering': 'After ordering',
+    'Source': 'Source',
     'Subscribed': 'Subscribed',
     'Unsubscribed': 'Unsubscribed',
     'Remove this subscriber?': 'Remove this subscriber?',
@@ -184,7 +192,7 @@ export default {
     'Notified': 'Notified',
     'No subscribers to notify yet': 'No subscribers to notify yet',
     'Notification sent': 'Notification sent',
-    'Emailed {emails} subscriber(s), notified {devices} device(s)': 'Emailed {emails} subscriber(s), notified {devices} device(s)',
+    'Texted {texts} subscriber(s), notified {devices} device(s)': 'Texted {texts} subscriber(s), notified {devices} device(s)',
     'Notify subscribers about this opening?': 'Notify subscribers about this opening?',
     'Notify subscribers again about this opening?': 'Notify subscribers again about this opening?',
 

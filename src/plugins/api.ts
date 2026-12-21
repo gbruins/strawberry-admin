@@ -9,7 +9,7 @@ import Cart from '@/api/cart';
 import Report from '@/api/report';
 import Service from '@/api/service';
 import ServiceMenu from '@/api/service_menu';
-import EmailSubscriber from '@/api/email_subscriber';
+import Subscriber from '@/api/subscriber';
 import Notification from '@/api/notification';
 import Kitchen from '@/api/kitchen';
 import KitchenStation from '@/api/kitchen_station';
@@ -156,7 +156,7 @@ export default {
             report: Report(utils),
             service: Service(utils),
             serviceMenu: ServiceMenu(utils),
-            emailSubscriber: EmailSubscriber(utils),
+            subscriber: Subscriber(utils),
             notification: Notification(utils),
             kitchen: Kitchen(utils),
             kitchenStation: KitchenStation(utils),
