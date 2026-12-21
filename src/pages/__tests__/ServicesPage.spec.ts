@@ -87,7 +87,7 @@ describe('ServicesPage notify action', () => {
         serviceSearch.mockResolvedValue({ data: [
             { id: 'svc1', start_at: futureStart, end_at: futureEnd, notes: '', last_notified_at: null }
         ], pagination: { total: 1 } })
-        notifySend.mockResolvedValue({ data: { sent: true, recipientCount: 5 } })
+        notifySend.mockResolvedValue({ data: { sent: true, smsCount: 5, pushCount: 0 } })
 
         const wrapper = mountPage()
         await flushPromises()
@@ -97,15 +97,15 @@ describe('ServicesPage notify action', () => {
         await flushPromises()
 
         expect(notifySend).toHaveBeenCalledWith('svc1')
-        expect(successToast).toHaveBeenCalled()
+        expect(successToast).toHaveBeenCalledWith(expect.objectContaining({ text: expect.stringContaining('Texted') }))
         expect(addToast).not.toHaveBeenCalled()
     })
 
-    it('counts a push-only send (no email subscribers) as a real send', async () => {
+    it('counts a push-only send (no text subscribers) as a real send', async () => {
         serviceSearch.mockResolvedValue({ data: [
             { id: 'svc1', start_at: futureStart, end_at: futureEnd, notes: '', last_notified_at: null }
         ], pagination: { total: 1 } })
-        notifySend.mockResolvedValue({ data: { sent: true, recipientCount: 0, pushCount: 3 } })
+        notifySend.mockResolvedValue({ data: { sent: true, smsCount: 0, pushCount: 3 } })
 
         const wrapper = mountPage()
         await flushPromises()
@@ -122,7 +122,7 @@ describe('ServicesPage notify action', () => {
         serviceSearch.mockResolvedValue({ data: [
             { id: 'svc1', start_at: futureStart, end_at: futureEnd, notes: '', last_notified_at: null }
         ], pagination: { total: 1 } })
-        notifySend.mockResolvedValue({ data: { sent: true, recipientCount: 0, pushCount: 0 } })
+        notifySend.mockResolvedValue({ data: { sent: true, smsCount: 0, pushCount: 0 } })
 
         const wrapper = mountPage()
         await flushPromises()

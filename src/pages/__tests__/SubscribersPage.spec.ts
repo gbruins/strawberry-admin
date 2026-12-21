@@ -9,7 +9,7 @@ const count = vi.fn()
 
 vi.mock('@/composables/useApi', () => ({
     default: (endpoint: string) => {
-        const fn = endpoint === 'emailSubscriber.search' ? search : endpoint === 'emailSubscriber.delete' ? del : count
+        const fn = endpoint === 'subscriber.search' ? search : endpoint === 'subscriber.delete' ? del : count
         return { isLoading: { value: false }, run: fn, tryCatch: (f: () => Promise<unknown>) => f() }
     }
 }))
@@ -18,7 +18,7 @@ vi.mock('@/composables/useToast', () => ({
     default: () => ({ successToast: vi.fn(), errorToast: vi.fn(), addToast: vi.fn() })
 }))
 
-const i18n = createI18n({ legacy: false, locale: 'en', messages: { en: {} } })
+const i18n = createI18n({ legacy: false, locale: 'en', messages: { en: {} }, missingWarn: false, fallbackWarn: false })
 
 const stubs = {
     PageTitle: { template: '<div><slot /></div>' },
@@ -31,7 +31,6 @@ const stubs = {
     SortableTableHead: { template: '<th><slot /></th>' },
     Overlay: { template: '<div><slot /></div>' },
     DataPagination: { template: '<div></div>' },
-    BooleanBadge: { template: '<span>{{ value ? "Subscribed" : "Unsubscribed" }}</span>', props: ['value', 'trueLabel', 'falseLabel'] },
     Format8601: { template: '<span></span>' },
     Button: { template: '<button><slot /></button>' },
     PopConfirm: { template: '<div><slot name="reference" /><button data-test="confirm" @click="$emit(\'confirm\')"></button></div>', emits: ['confirm'] }
@@ -50,7 +49,7 @@ describe('SubscribersPage', () => {
 
     it('loads and renders the subscriber list and active count', async () => {
         search.mockResolvedValue({ data: [
-            { id: 's1', email: 'a@example.com', status: 'subscribed', subscribed_at: '2026-01-01T00:00:00.000Z' }
+            { id: 's1', phone: '+15555550123', status: 'active', source: 'form', consented_at: '2026-01-01T00:00:00.000Z' }
         ], pagination: { total: 1 } })
         count.mockResolvedValue({ data: { activeCount: 1 } })
 
@@ -59,13 +58,14 @@ describe('SubscribersPage', () => {
 
         expect(search).toHaveBeenCalled()
         expect(count).toHaveBeenCalled()
-        expect(wrapper.text()).toContain('a@example.com')
+        expect(wrapper.text()).toContain('+15555550123')
+        expect(wrapper.get('[data-test="status"]').text()).toBe('Confirmed')
         expect(wrapper.get('[data-test="active-count"]').text()).toContain('1')
     })
 
     it('removes a subscriber and refetches the list and count', async () => {
         search.mockResolvedValue({ data: [
-            { id: 's1', email: 'a@example.com', status: 'subscribed', subscribed_at: '2026-01-01T00:00:00.000Z' }
+            { id: 's1', phone: '+15555550123', status: 'active', source: 'form', consented_at: '2026-01-01T00:00:00.000Z' }
         ], pagination: { total: 1 } })
         count.mockResolvedValue({ data: { activeCount: 1 } })
         del.mockResolvedValue({ data: {} })

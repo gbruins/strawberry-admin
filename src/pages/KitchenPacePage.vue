@@ -10,8 +10,8 @@ import FormField from '@/components/FormField.vue';
 import useApi from '@/composables/useApi';
 import useToast from '@/composables/useToast';
 
-// How fast the kitchen bakes, for the customer's wait estimate after ordering
-// (selloutPizza/specs/009-wait-estimate). The server's QueueEstimate.js reads these until a
+// How fast the kitchen bakes, for the customer's wait estimate after ordering.
+// The server's QueueEstimate.js reads these until a
 // service has enough completed orders to measure its real pace.
 
 const EXAMPLE_PIZZAS_AHEAD = 8;
