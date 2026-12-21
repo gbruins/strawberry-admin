@@ -230,6 +230,14 @@ export default {
     'Shown to customers in the order-ready email, so they know where to pick up.': 'Shown to customers in the order-ready email, so they know where to pick up.',
     'Address saved successfully': 'Address saved successfully',
 
+    'Kitchen Pace': 'Kitchen Pace',
+    'Kitchen pace': 'Kitchen pace',
+    'Minutes per bake': 'Minutes per bake',
+    'Pizzas per bake': 'Pizzas per bake',
+    'Used to show customers how long until their order is ready. Once a service has a few completed orders, the estimate follows the kitchen\'s real pace instead.': 'Used to show customers how long until their order is ready. Once a service has a few completed orders, the estimate follows the kitchen\'s real pace instead.',
+    'Example: with {pizzas} pizzas ahead, a 1-pizza order waits about {minutes} min.': 'Example: with {pizzas} pizzas ahead, a 1-pizza order waits about {minutes} min.',
+    'Kitchen pace saved successfully': 'Kitchen pace saved successfully',
+
     'Kitchen Stations': 'Kitchen Stations',
     'Kitchen stations': 'Kitchen stations',
     'Add kitchen station': 'Add kitchen station',
