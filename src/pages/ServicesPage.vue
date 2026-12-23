@@ -69,18 +69,16 @@ function onNotify(id: string) {
     return $apiNotify.tryCatch(async () => {
         const response = await $apiNotify.run(id);
 
-        // smsCount is texted subscribers; pushCount is devices with storefront push notifications on
         const texts = response.data.smsCount ?? 0;
-        const devices = response.data.pushCount ?? 0;
 
-        if (texts === 0 && devices === 0) {
+        if (texts === 0) {
             addToast({ title: t('No subscribers to notify yet') });
             return;
         }
 
         successToast({
             title: t('Notification sent'),
-            text: t('Texted {texts} subscriber(s), notified {devices} device(s)', { texts, devices })
+            text: t('Texted {texts} subscriber(s)', { texts })
         });
 
         list.fetch();
