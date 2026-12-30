@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { formatInTimeZone, fromZonedTime } from 'date-fns-tz';
 import { required, minValue } from '@vuelidate/validators';
 import { Input } from '@/components/ui/input';
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select';
@@ -9,14 +10,18 @@ import FormField from '@/components/FormField.vue';
 import DateTimePicker from '@/components/DateTimePicker.vue';
 import useUpsertForm from '@/composables/useUpsertForm';
 import { useMenus } from '@/composables/useLookups';
+import { useAppStore } from '@/stores/app';
 
 defineOptions({ name: 'ServiceUpsertModal' });
 
 const emit = defineEmits<{ success: [] }>();
 const { t } = useI18n();
 const menus = useMenus();
+const appStore = useAppStore();
 
 const NO_MENU = '';
+const DEFAULT_START_TIME = '17:00';
+const DEFAULT_END_TIME = '20:00';
 const ONE_HOUR_MS = 60 * 60 * 1000;
 
 const upsert = useUpsertForm({
@@ -56,12 +61,22 @@ const menuSelectValue = computed({
     }
 });
 
-// Convenience: picking a start with no end (or an end before it) proposes start + 1 hour.
+// The default end time on the start's day (tenant timezone), or start + 1 hour when the start is already past it.
+function proposeEnd(start: string) {
+    const timezone = appStore.timezone || 'UTC';
+    const day = formatInTimeZone(new Date(start), timezone, 'yyyy-MM-dd');
+    const defaultEnd = fromZonedTime(`${day}T${DEFAULT_END_TIME}:00`, timezone);
+    const end = defaultEnd > new Date(start) ? defaultEnd : new Date(new Date(start).getTime() + ONE_HOUR_MS);
+
+    return end.toISOString();
+}
+
+// Convenience: picking a start with no end (or an end before it) proposes one.
 watch(() => upsert.form.start_at, (start) => {
     const { end_at } = upsert.form;
 
     if (start && (!end_at || new Date(end_at) < new Date(start))) {
-        upsert.form.end_at = new Date(new Date(start).getTime() + ONE_HOUR_MS).toISOString();
+        upsert.form.end_at = proposeEnd(start);
     }
 });
 
@@ -76,14 +91,14 @@ defineExpose({ show: upsert.show });
         content-class="sm:max-w-2xl"
         @submit="upsert.submit">
         <FormField :label="t('Start at')" :field="upsert.v$.start_at">
-            <DateTimePicker v-model="upsert.form.start_at" />
+            <DateTimePicker v-model="upsert.form.start_at" :default-time="DEFAULT_START_TIME" />
         </FormField>
 
         <FormField
             :label="t('End at')"
             :field="upsert.v$.end_at"
             :messages="{ afterStartAt: t('must be after &quot;Start at&quot;') }">
-            <DateTimePicker v-model="upsert.form.end_at" />
+            <DateTimePicker v-model="upsert.form.end_at" :default-time="DEFAULT_END_TIME" />
         </FormField>
 
         <FormField :label="t('Notes')" for="service-notes">
