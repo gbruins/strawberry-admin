@@ -17,11 +17,14 @@ const props = withDefaults(defineProps<{
     timezone?: string | null;
     clearable?: boolean;
     enableTime?: boolean;
+    /** 24h "HH:mm" time used until a value is set */
+    defaultTime?: string;
 }>(), {
     modelValue: null,
     timezone: null,
     clearable: true,
-    enableTime: true
+    enableTime: true,
+    defaultTime: '00:00'
 });
 
 const emit = defineEmits<{ 'update:modelValue': [value: string | null] }>();
@@ -31,7 +34,7 @@ const appStore = useAppStore();
 const open = ref(false);
 // shallowRef: a deep ref would unwrap CalendarDate's class type and no longer match <Calendar>'s DateValue.
 const calendarDate = shallowRef<CalendarDate | null>(null);
-const timeValue = ref('00:00');
+const timeValue = ref(props.defaultTime);
 
 const effectiveTimezone = computed(() => props.timezone || appStore.timezone || 'UTC');
 
@@ -53,7 +56,7 @@ watch(
     (newVal) => {
         const parts = zonedPartsFromIso(newVal);
         calendarDate.value = parts?.date || null;
-        timeValue.value = parts?.time || '00:00';
+        timeValue.value = parts?.time || props.defaultTime;
     },
     { immediate: true }
 );
@@ -86,7 +89,7 @@ function onTimeInput() {
 function onClear(e: Event) {
     e.stopPropagation();
     calendarDate.value = null;
-    timeValue.value = '00:00';
+    timeValue.value = props.defaultTime;
     emit('update:modelValue', null);
 }
 
