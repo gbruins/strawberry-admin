@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
+import { cn } from 'cn';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import Overlay from '@/components/Overlay.vue';
@@ -27,8 +28,11 @@ const { t } = useI18n();
 
 <template>
     <Dialog v-model:open="open">
-        <DialogContent :class="contentClass">
-            <form class="grid gap-4" novalidate @submit.prevent="emit('submit')">
+        <!-- Capped to the screen: the title and the buttons stay put and only the fields scroll,
+             so a long form still reaches Submit on a phone (the iOS scroll lock only lets a
+             scrollable element move) -->
+        <DialogContent :class="cn('flex flex-col overflow-hidden', contentClass)">
+            <form class="flex min-h-0 flex-col gap-4" novalidate @submit.prevent="emit('submit')">
                 <DialogHeader>
                     <DialogTitle>{{ title }}</DialogTitle>
                     <DialogDescription :class="{ 'sr-only': !$slots.description }">
@@ -36,11 +40,13 @@ const { t } = useI18n();
                     </DialogDescription>
                 </DialogHeader>
 
-                <Overlay :show="busy">
-                    <div class="grid grid-cols-1 gap-4">
-                        <slot />
-                    </div>
-                </Overlay>
+                <div class="-mx-4 -my-1 min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-1" data-slot="form-dialog-body">
+                    <Overlay :show="busy">
+                        <div class="grid grid-cols-1 gap-4">
+                            <slot />
+                        </div>
+                    </Overlay>
+                </div>
 
                 <DialogFooter>
                     <Button type="button" variant="ghost" @click="open = false">{{ t('Cancel') }}</Button>

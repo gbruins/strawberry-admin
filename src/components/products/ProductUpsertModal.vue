@@ -3,6 +3,7 @@ import { ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { required } from '@vuelidate/validators';
 import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import FormDialog from '@/components/FormDialog.vue';
@@ -113,7 +114,7 @@ defineExpose({ show: upsert.show });
         </FormField>
 
         <FormField :label="t('Description')" for="product-description">
-            <Input id="product-description" v-model="upsert.form.description" />
+            <Textarea id="product-description" v-model="upsert.form.description" rows="3" class="max-h-60" />
         </FormField>
 
         <FormField :label="t('Picture')">
